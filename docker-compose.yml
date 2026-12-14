@@ -1,0 +1,10 @@
+services:
+  ai-visual-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-visual-lab:latest
+    container_name: ai-visual-lab
+    ports:
+      - "8081:80"
+    restart: unless-stopped

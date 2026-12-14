@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[#F8FAFC] text-slate-800 font-sans antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  /* Painel no estilo dos decks: fundo branco, borda E2E8F0, cantos arredondados */
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent, #7c3aed);
+    @apply text-white shadow-sm hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply bg-white text-slate-700 hover:bg-slate-100 border border-slate-300;
+  }
+  .range {
+    accent-color: var(--accent, #7c3aed);
+    @apply w-full cursor-pointer;
+  }
+}
+
+/* Fundo suave na cor de destaque do tópico (como as faixas coloridas dos slides) */
+.accent-soft {
+  background: color-mix(in srgb, var(--accent, #7c3aed) 10%, white);
+}
+.accent-border {
+  border-color: color-mix(in srgb, var(--accent, #7c3aed) 55%, white);
+}
+.accent-text {
+  color: color-mix(in srgb, var(--accent, #7c3aed) 85%, black);
+}
